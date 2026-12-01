@@ -80,9 +80,8 @@ export default function Nav() {
                 letterSpacing: '0.08em',
                 fontWeight: 500,
                 textTransform: 'uppercase',
-                color: scrolled
-                  ? (active === l.href.slice(1) ? 'var(--rose)' : 'var(--dark)')
-                  : 'rgba(255,255,255,0.9)',
+                // The hero is light, so links stay dark even before scrolling.
+                color: active === l.href.slice(1) && scrolled ? 'var(--rose)' : 'var(--dark)',
                 transition: 'color 0.2s',
               }}
             >
@@ -114,7 +113,7 @@ export default function Nav() {
         {[0,1,2].map(i => (
           <span key={i} style={{
             display: 'block', width: '24px', height: '2px',
-            background: scrolled ? 'var(--dark)' : 'white',
+            background: 'var(--dark)',
             borderRadius: '2px',
             transition: 'all 0.3s',
             transformOrigin: 'center',
