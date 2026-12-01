@@ -41,7 +41,6 @@ export default function Hero({ onBook }: { onBook: () => void }) {
           100% { transform: translateX(calc(-100% / 3)); }
         }
         .hero-strip { animation: hero-scroll 32s linear infinite; }
-        .hero-strip-item { width: 33vw; }
 
         .hero-eyebrow { letter-spacing: 0.25em; font-size: 0.75rem; }
         .hero-h1 { font-size: clamp(2.6rem, 8vw, 6rem); }
@@ -72,7 +71,6 @@ export default function Hero({ onBook }: { onBook: () => void }) {
         }
 
         @media (max-width: 640px) {
-          .hero-strip-item { width: 80vw; }
           .hero-eyebrow { letter-spacing: 0.1em; font-size: 0.68rem; }
           .hero-h1 { font-size: 2.4rem; }
           .hero-stats { grid-template-columns: repeat(2, 1fr); }
@@ -103,11 +101,12 @@ export default function Hero({ onBook }: { onBook: () => void }) {
           <div className="hero-strip" style={{ display: 'flex', height: '100%', width: 'max-content' }}>
             {STRIP.map((src, i) => (
               <div key={i} className="hero-strip-item" style={{ flexShrink: 0, height: '100%', position: 'relative' }}>
+                {/* Width follows the photo's own aspect ratio so the whole picture is visible (no cropping) */}
                 <img
                   src={src}
                   alt=""
                   aria-hidden="true"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  style={{ width: 'auto', height: '100%', display: 'block' }}
                 />
               </div>
             ))}
